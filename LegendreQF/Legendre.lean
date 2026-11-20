@@ -455,7 +455,7 @@ theorem neg_one_of_lt {a b : ℤ} (sa : Squarefree a) (sb : Squarefree b) (hb : 
   lift b to ℕ using hb.le
   lift a to ℕ using (hb.trans hba).le
   induction a using Nat.strong_induction_on generalizing b with
-  | h a ih =>
+  | ind a ih =>
     obtain ⟨A, c, m, h', sf, hA, hAa⟩ := descent hb hba h₂
     rcases eq_or_ne m 0 with rfl | hm
     · exact ⟨0, 1, c, by linear_combination -h', .inr (.inl one_ne_zero)⟩

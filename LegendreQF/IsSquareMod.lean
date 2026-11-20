@@ -190,7 +190,7 @@ theorem sum_of_squares {b : ℤ} (hb : 0 ≤ b) (h : IsSquareMod (-1) b) :
     rw [show (-1 : ZMod b) = (-1 : ℤ) by norm_cast]
     exact (iff_isSquare' (-1) b).mp h
   obtain ⟨x, y, hxy⟩ := Nat.eq_sq_add_sq_of_isSquare_mod_neg_one h
-  exact ⟨x, y, by exact_mod_cast hxy⟩
+  exact ⟨x, y, mod_cast hxy⟩
 
 end IsSquareMod
 
